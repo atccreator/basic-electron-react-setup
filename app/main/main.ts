@@ -66,7 +66,7 @@ function createWindow() {
 
   createTray(win) // Initialize the system tray icon
 
-
+  tray = new Tray(getAssetPath('assets', 'tray.ico'))
 
 
 
@@ -125,6 +125,13 @@ ipcMain.handle('save-todos', async (_event, todos) => {
   fs.writeFileSync(todoFilePath, JSON.stringify(todos, null, 2))
   return true
 })
+
+
+function getAssetPath(...paths: string[]) {
+  return path.join(app.getAppPath(), ...paths)
+}
+
+
 
 // For debugging: print the userData path
 // console.log(app.getPath('userData'))

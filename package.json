@@ -1,7 +1,7 @@
 {
-  "name": "electron-react-ts",
+  "name": "todo-app-electron-react-ts",
   "version": "1.0.0",
-  "description": "",
+  "description": "Electron desktop todo application built with React and TypeScript",
   "main": "dist/main/main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -13,7 +13,7 @@
     "make": "electron-forge make"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ankit Chourasiya",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
