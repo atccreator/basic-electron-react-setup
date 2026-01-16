@@ -4,10 +4,19 @@
 
 export {}
 
+interface Todo {
+  id: string
+  title: string
+  completed: boolean
+}
+
 declare global {
   interface Window {
     api: {
-      ping: () => string
+      // ping: () => string
+      loadTodos: () => Promise<Todo[]>
+      saveTodos: (todos: Todo[]) => Promise<boolean>
+      onClearTodos: (callback: () => void) => void
     }
   }
 }
