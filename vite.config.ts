@@ -4,7 +4,7 @@ import path from 'path'
 
 export default defineConfig({
   root: path.join(__dirname, 'app/renderer'),
-  base: './',
+  base: './', // Important, this tell vite to This app will be loaded from a file, not a web server. look at the index.html file inside dist/renderer it has relative paths. /assets/index-BnpY9xos.js
   plugins: [react()],
   build: {
     outDir: '../../dist/renderer',
