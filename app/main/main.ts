@@ -3,6 +3,10 @@ import path from 'path'
 import { ipcMain } from 'electron'
 import fs from 'fs'
 import { Menu, dialog } from 'electron' // Added for native menu and dialog use
+import { Tray } from 'electron' // Added for system tray icon
+
+
+let isQuitting = false
 
 
 function createWindow() {
@@ -17,6 +21,55 @@ function createWindow() {
     }
   })
 
+
+  win.on('close', (event) => {
+    if (!isQuitting) {
+      event.preventDefault()
+      win.hide()
+    }
+  })
+  // Create a system tray icon
+  let tray: Tray | null = null
+
+  function createTray(win: BrowserWindow) {
+    tray = new Tray(path.join(app.getAppPath(), 'app/assets/tray.ico')) // this way fails in production use: path.join(__dirname, '../assets/tray.ico')
+
+    const trayMenu = Menu.buildFromTemplate([
+      {
+        label: 'Show App',
+        click: () => {
+          win.show()
+        }
+      },
+      // {
+      //   label: 'Quit',
+      //   click: () => {
+      //     app.quit()
+      //   }
+      // },
+      {
+        label: 'Quit',
+        click: () => {
+          isQuitting = true
+          app.quit()
+        }
+      }
+    ])
+
+    tray.setToolTip('Todo App')
+    tray.setContextMenu(trayMenu)
+
+    tray.on('double-click', () => {
+      win.show()
+    })
+  }
+
+  createTray(win) // Initialize the system tray icon
+
+
+
+
+
   // Create a native application menu
   const menu = Menu.buildFromTemplate([
     {
@@ -25,7 +78,7 @@ function createWindow() {
         {
           label: 'Clear Todos',
           click: () => {
-            win.webContents.send('clear-todos')
+            win.webContents.send('clear-todos') // In Electron.js, the Menu item uses webContents.send instead of invoke primarily because invoke is designed for a request/response pattern from the renderer to the main process, while menu actions are an unsolicited event that originates in the main process and needs to asynchronously notify the renderer process
           }
         },
         {
@@ -47,7 +100,7 @@ function createWindow() {
     }
   ])
 
-  Menu.setApplicationMenu(menu)
+  Menu.setApplicationMenu(menu) // Set the application menu
 
 
   //   win.loadURL('https://example.com')
